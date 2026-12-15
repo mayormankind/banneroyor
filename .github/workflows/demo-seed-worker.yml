@@ -1,0 +1,59 @@
+name: Demo seed worker (manual)
+
+# One-off worker run for seeding/processing demo meetings without a
+# standing paid worker. Manual only: Actions tab -> Run workflow.
+# Processes the meeting-processing queue for up to ~9 minutes, then
+# stops gracefully. Secrets required: SUPABASE_SERVICE_ROLE_KEY,
+# OPENAI_API_KEY (dedicated Banner Recall project key).
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "Minutes to run the worker"
+        required: false
+        default: "9"
+
+permissions:
+  contents: read
+
+jobs:
+  worker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build worker image
+        run: docker build -t banner-recall-worker apps/worker
+
+      - name: Run worker once
+        env:
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          RUN_MINUTES: ${{ inputs.minutes }}
+        run: |
+          SECONDS_TO_RUN=$(( RUN_MINUTES * 60 ))
+          set +e
+          timeout --signal=TERM --kill-after=30s "${SECONDS_TO_RUN}s" docker run --rm \
+            -e WORKER_ENV=production \
+            -e SUPABASE_URL=https://aajeminmykfzcyroywnr.supabase.co \
+            -e SUPABASE_SERVICE_ROLE_KEY \
+            -e SUPABASE_STORAGE_BUCKET=meeting-recordings \
+            -e QUEUE_NAME=meeting-processing \
+            -e OPENAI_API_KEY \
+            -e OPENAI_TRANSCRIPTION_MODEL=gpt-4o-transcribe-diarize \
+            -e OPENAI_INTELLIGENCE_MODEL=gpt-4o-mini \
+            -e MAX_JOB_ATTEMPTS=4 \
+            -e WORKER_CONCURRENCY=1 \
+            -e WORKER_POLL_INTERVAL_SECONDS=5 \
+            -e QUEUE_VISIBILITY_TIMEOUT_SECONDS=900 \
+            -e TRANSCRIBE_CHUNK_SECONDS=600 \
+            -e INTELLIGENCE_CHUNK_CHARS=60000 \
+            -e LIVE_INTEL_PART_INTERVAL=3 \
+            banner-recall-worker
+          code=$?
+          echo "worker exited with code $code"
+          # 124 = timeout reached, expected for a bounded run.
+          if [ "$code" -eq 124 ] || [ "$code" -eq 0 ]; then exit 0; fi
+          exit "$code"
