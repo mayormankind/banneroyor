@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { PRODUCT_NAME } from "@/lib/constants";
+import { ReadOnlyProvider } from "@/components/read-only";
 
 const NAV = [
   { href: "/meetings", label: "Meetings" },
@@ -13,9 +14,11 @@ const NAV = [
 
 export function AppShell({
   userName,
+  isDemo = false,
   children,
 }: {
   userName: string;
+  isDemo?: boolean;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -72,8 +75,17 @@ export function AppShell({
           </div>
         </div>
       </header>
+      {isDemo && (
+        <div className="border-b border-teal-100 bg-teal-50">
+          <p className="mx-auto max-w-6xl px-4 py-2 text-sm text-teal-900">
+            You are viewing the read-only demo with sample meetings. Search
+            and recall work; creating, uploading, editing, and deleting are
+            disabled.
+          </p>
+        </div>
+      )}
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">
-        {children}
+        <ReadOnlyProvider readOnly={isDemo}>{children}</ReadOnlyProvider>
       </main>
     </div>
   );

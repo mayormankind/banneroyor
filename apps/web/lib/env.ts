@@ -47,3 +47,34 @@ export function getMediaUrlTtl(): number {
   const n = raw ? Number(raw) : NaN;
   return Number.isFinite(n) && n > 0 ? n : 600;
 }
+
+function positiveIntEnv(name: string, fallback: number): number {
+  const raw = process.env[name];
+  const n = raw ? Number(raw) : NaN;
+  return Number.isInteger(n) && n > 0 ? n : fallback;
+}
+
+/**
+ * Daily recall caps (UTC day, enforced by the claim_recall_usage RPC in
+ * migration 0013). The per-user cap is also the effective cap for the
+ * shared demo account; the global cap bounds total OpenAI spend across
+ * all accounts. Server-only — never NEXT_PUBLIC_.
+ */
+export function getRecallCaps(): { userLimit: number; globalLimit: number } {
+  return {
+    userLimit: positiveIntEnv("RECALL_DAILY_USER_LIMIT", 50),
+    globalLimit: positiveIntEnv("RECALL_DAILY_GLOBAL_LIMIT", 200),
+  };
+}
+
+/**
+ * One-click demo login credentials, server-only. Returns null when the
+ * demo is not configured on this deployment, so the landing page can hide
+ * the demo button instead of failing. Never expose these to the browser.
+ */
+export function getDemoLoginEnv(): { email: string; password: string } | null {
+  const email = process.env.DEMO_USER_EMAIL?.trim();
+  const password = process.env.DEMO_USER_PASSWORD;
+  if (!email || !password) return null;
+  return { email, password };
+}

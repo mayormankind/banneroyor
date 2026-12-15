@@ -25,6 +25,11 @@ Next.js web app (apps/web)          Python worker (apps/worker)
 - **Data:** Supabase Postgres (RLS everywhere), private Storage bucket, PGMQ
   queue — `supabase/migrations`
 
+The landing page can offer a one-click, read-only demo account with seeded
+sample meetings (search and recall work, uploads and edits do not). See
+"Demo mode" in [docs/deployment.md](docs/deployment.md). There is no public
+live deployment linked from this README yet.
+
 ## Quick start
 
 See **[docs/development.md](docs/development.md)** for the full walkthrough.
@@ -47,7 +52,9 @@ WORKER_FAKE_PROVIDERS=true .venv/Scripts/python -m app.main
 ## Documentation
 
 - [docs/architecture.md](docs/architecture.md) — data flow, schema, queue, pipeline
+- [docs/capture.md](docs/capture.md) — capture providers, browser recording
+- [docs/realtime.md](docs/realtime.md) — near-live transcription design
 - [docs/development.md](docs/development.md) — local setup, tests, mocked pipeline
-- [docs/deployment.md](docs/deployment.md) — Supabase, Vercel, Render
+- [docs/deployment.md](docs/deployment.md) — Supabase, Vercel, Render, demo mode
 - [docs/privacy-and-data.md](docs/privacy-and-data.md) — consent, retention, deletion
 - [docs/evaluation.md](docs/evaluation.md) — test/evaluation plan

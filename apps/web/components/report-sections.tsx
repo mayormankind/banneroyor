@@ -10,6 +10,7 @@ import {
   updateSummary,
 } from "@/app/(app)/meetings/[id]/actions";
 import { formatMs } from "@/lib/format";
+import { useReadOnly } from "@/components/read-only";
 import type {
   ActionItem,
   Decision,
@@ -63,6 +64,7 @@ function EditableText({
   onSave: (next: string) => Promise<void>;
   multiline?: boolean;
 }) {
+  const readOnly = useReadOnly();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(text);
   const [pending, startTransition] = useTransition();
@@ -75,6 +77,7 @@ function EditableText({
         {isEdited && (
           <span className="ml-1 text-xs text-muted">(edited)</span>
         )}
+        {!readOnly && (
         <button
           onClick={() => {
             setDraft(text);
@@ -85,6 +88,7 @@ function EditableText({
         >
           Edit
         </button>
+        )}
       </span>
     );
   }
@@ -150,6 +154,7 @@ export function ReportSections({
   questions,
   participants,
 }: Props) {
+  const readOnly = useReadOnly();
   const participantName = (id: string | null) =>
     id ? participants.find((p) => p.id === id)?.display_name : undefined;
 
@@ -259,6 +264,7 @@ export function ReportSections({
                 <input
                   type="checkbox"
                   checked={q.resolved}
+                  disabled={readOnly}
                   onChange={() =>
                     updateQuestion(q.id, meeting.id, { resolved: !q.resolved })
                   }
@@ -302,6 +308,7 @@ function ActionItemRow({
   ownerName: string | undefined;
   participants: Participant[];
 }) {
+  const readOnly = useReadOnly();
   const [editing, setEditing] = useState(false);
   const [description, setDescription] = useState(item.description);
   const [dueDate, setDueDate] = useState(item.due_date ?? "");
@@ -313,6 +320,7 @@ function ActionItemRow({
     <li className="flex items-start gap-3">
       <select
         value={item.status}
+        disabled={readOnly}
         onChange={(e) =>
           updateActionItemStatus(
             item.id,
@@ -405,6 +413,7 @@ function ActionItemRow({
             {item.is_edited && (
               <span className="ml-1 text-xs text-muted">(edited)</span>
             )}
+            {!readOnly && (
             <button
               onClick={() => {
                 setDescription(item.description);
@@ -417,6 +426,7 @@ function ActionItemRow({
             >
               Edit
             </button>
+            )}
             <span className="ml-2 text-xs text-muted">
               {ownerName ? `@${ownerName}` : ""}
               {item.due_date ? ` · due ${item.due_date}` : ""}

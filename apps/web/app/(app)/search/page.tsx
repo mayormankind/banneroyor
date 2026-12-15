@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { RecallPanel } from "@/components/recall-panel";
+import { SearchExcerpt } from "@/components/search-excerpt";
 import { formatDate, formatMs } from "@/lib/format";
 import type { SearchResult } from "@/lib/types";
 
@@ -186,11 +187,10 @@ export default async function SearchPage({
                         <span className="mr-2 rounded bg-stone-100 px-1.5 py-0.5 text-xs text-muted">
                           {RESULT_TYPE_LABEL[h.result_type] ?? h.result_type}
                         </span>
-                        <span
-                          // ts_headline emits <mark> tags for matches; this is
-                          // server-generated HTML, not user input.
-                          dangerouslySetInnerHTML={{ __html: h.excerpt }}
-                        />
+                        {/* Excerpts contain user-controlled text and
+                            ts_headline does not escape HTML, so render
+                            as text nodes with highlights only. */}
+                        <SearchExcerpt excerpt={h.excerpt} />
                         {h.result_type === "transcript" &&
                           h.segment_start_ms != null && (
                             <Link

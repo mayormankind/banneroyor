@@ -1,19 +1,24 @@
 "use client";
 
 import { Suspense, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { PRODUCT_NAME, PRODUCT_TAGLINE } from "@/lib/constants";
 
+/** Only allow same-site relative redirect targets. */
+function safeNext(raw: string | null): string {
+  if (!raw || !raw.startsWith("/") || raw.startsWith("//")) return "/meetings";
+  return raw;
+}
+
 function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const next = searchParams.get("next") || "/meetings";
+  const next = safeNext(searchParams.get("next"));
 
-  const [mode, setMode] = useState<"sign_in" | "sign_up">("sign_in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [displayName, setDisplayName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
@@ -23,20 +28,11 @@ function LoginForm() {
     setPending(true);
     const supabase = createClient();
     try {
-      if (mode === "sign_in") {
-        const { error } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-        if (error) throw error;
-      } else {
-        const { error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: { data: { display_name: displayName } },
-        });
-        if (error) throw error;
-      }
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+      });
+      if (error) throw error;
       router.push(next);
       router.refresh();
     } catch (err) {
@@ -57,23 +53,7 @@ function LoginForm() {
         onSubmit={onSubmit}
         className="rounded-lg border border-border bg-surface p-6 shadow-sm"
       >
-        <h2 className="mb-4 text-base font-medium">
-          {mode === "sign_in" ? "Sign in" : "Create account"}
-        </h2>
-
-        {mode === "sign_up" && (
-          <label className="mb-3 block text-sm">
-            <span className="mb-1 block text-muted">Display name</span>
-            <input
-              type="text"
-              required
-              value={displayName}
-              onChange={(e) => setDisplayName(e.target.value)}
-              className="w-full rounded-md border border-border bg-background px-3 py-2 outline-none focus:border-accent focus:ring-1 focus:ring-accent"
-              autoComplete="name"
-            />
-          </label>
-        )}
+        <h2 className="mb-4 text-base font-medium">Sign in</h2>
 
         <label className="mb-3 block text-sm">
           <span className="mb-1 block text-muted">Email</span>
@@ -96,9 +76,7 @@ function LoginForm() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="w-full rounded-md border border-border bg-background px-3 py-2 outline-none focus:border-accent focus:ring-1 focus:ring-accent"
-            autoComplete={
-              mode === "sign_in" ? "current-password" : "new-password"
-            }
+            autoComplete="current-password"
           />
         </label>
 
@@ -113,25 +91,15 @@ function LoginForm() {
           disabled={pending}
           className="w-full rounded-md bg-accent px-3 py-2 text-sm font-medium text-white hover:bg-accent-strong disabled:opacity-60"
         >
-          {pending
-            ? "Working…"
-            : mode === "sign_in"
-              ? "Sign in"
-              : "Create account"}
+          {pending ? "Working…" : "Sign in"}
         </button>
 
-        <button
-          type="button"
-          onClick={() => {
-            setMode(mode === "sign_in" ? "sign_up" : "sign_in");
-            setError(null);
-          }}
-          className="mt-3 w-full text-center text-sm text-accent hover:underline"
-        >
-          {mode === "sign_in"
-            ? "Need an account? Sign up"
-            : "Already have an account? Sign in"}
-        </button>
+        <p className="mt-4 text-center text-sm text-muted">
+          Accounts are created by the administrator.{" "}
+          <Link href="/" className="text-accent hover:underline">
+            Back to the overview
+          </Link>
+        </p>
       </form>
     </div>
   );
