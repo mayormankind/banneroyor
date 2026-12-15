@@ -7,6 +7,7 @@ import {
   updateSegmentText,
 } from "@/app/(app)/meetings/[id]/actions";
 import type { Participant, SpeakerProfile, TranscriptSegment } from "@/lib/types";
+import { useReadOnly } from "@/components/read-only";
 
 interface Props {
   meetingId: string;
@@ -21,6 +22,7 @@ export function TranscriptViewer({
   participants,
   speakerProfiles = [],
 }: Props) {
+  const readOnly = useReadOnly();
   const [filter, setFilter] = useState("");
   const [speakerFilter, setSpeakerFilter] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -153,7 +155,7 @@ export function TranscriptViewer({
                       {nameFor(s)}
                     </span>
                     <span className="ml-auto flex gap-1">
-                      {label && (
+                      {!readOnly && label && (
                         <button
                           onClick={() => {
                             setAssigningLabel(label);
@@ -165,6 +167,7 @@ export function TranscriptViewer({
                           Assign
                         </button>
                       )}
+                      {!readOnly && (
                       <button
                         onClick={() => {
                           setEditingId(s.id);
@@ -174,6 +177,7 @@ export function TranscriptViewer({
                       >
                         Edit
                       </button>
+                      )}
                     </span>
                   </div>
 

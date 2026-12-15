@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { answerQuestion } from "@/lib/recall";
+import { isDemoUser } from "@/lib/demo";
+import { claimRecallUsage } from "@/lib/recall-usage";
 
 const bodySchema = z.object({
   question: z.string().trim().min(3).max(2000),
@@ -21,6 +23,17 @@ export async function POST(request: Request) {
     ({ question } = bodySchema.parse(await request.json()));
   } catch {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+  }
+
+  // Claim against the daily caps before any OpenAI spend. Demo fails
+  // closed if the counter RPC is unavailable; the owner fails open until
+  // migration 0013 is applied (see lib/recall-usage.ts).
+  const claim = await claimRecallUsage(supabase, isDemoUser(user));
+  if (!claim.allowed) {
+    return NextResponse.json(
+      { error: claim.message },
+      { status: claim.status },
+    );
   }
 
   try {

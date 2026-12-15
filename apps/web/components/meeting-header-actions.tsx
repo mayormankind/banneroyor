@@ -8,6 +8,7 @@ import {
   updateMeetingDetails,
 } from "@/app/(app)/meetings/[id]/actions";
 import type { Meeting } from "@/lib/types";
+import { useReadOnly } from "@/components/read-only";
 
 export function MeetingHeaderActions({
   meeting,
@@ -17,6 +18,7 @@ export function MeetingHeaderActions({
   canRetry: boolean;
 }) {
   const router = useRouter();
+  const readOnly = useReadOnly();
   const [editing, setEditing] = useState(false);
   const [confirmingDelete, setConfirmingDelete] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -25,6 +27,9 @@ export function MeetingHeaderActions({
   const [title, setTitle] = useState(meeting.title);
   const [description, setDescription] = useState(meeting.description ?? "");
   const [date, setDate] = useState(meeting.meeting_date.slice(0, 10));
+
+  // Edit, retry, and delete are all mutations — hidden for the demo.
+  if (readOnly) return null;
 
   function run(fn: () => Promise<void>) {
     setError(null);

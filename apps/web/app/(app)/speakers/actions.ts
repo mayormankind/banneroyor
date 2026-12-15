@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
 import { STORAGE_BUCKET } from "@/lib/constants";
+import { assertNotDemo } from "@/lib/demo";
 
 async function requireUser() {
   const supabase = await createClient();
@@ -11,6 +12,8 @@ async function requireUser() {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) throw new Error("Not authenticated");
+  // Every action in this file mutates data; the demo account is read-only.
+  assertNotDemo(user);
   return { supabase, user };
 }
 

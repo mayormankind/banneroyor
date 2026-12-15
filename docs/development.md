@@ -57,10 +57,14 @@ npm run build        # production build
 
 # worker
 cd apps/worker
-.venv/Scripts/python -m pytest        # 36 tests, no network/ffmpeg/OpenAI
+.venv/Scripts/python -m pytest        # no network/ffmpeg/OpenAI needed
 .venv/Scripts/python -m ruff check app tests
 .venv/Scripts/python -c "import app.main"   # startup import check
 ```
+
+CI (`.github/workflows/ci.yml`) runs web typecheck, lint, vitest, and a
+production build with dummy env values, plus worker ruff and pytest, on
+every pull request and push to `main`.
 
 ## Useful operations
 

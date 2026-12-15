@@ -61,12 +61,27 @@ Recall: FTS retrieval → bounded evidence → OpenAI answer with
 - **Media access.** Recordings live in a private bucket under
   `{owner_id}/{meeting_id}/…`; playback uses short-lived signed URLs minted
   only after an ownership check (`/api/meetings/[id]/media`).
+- **Demo read-only.** A user with `app_metadata.role = "demo"` can read,
+  search, and recall, but cannot mutate anything: server actions refuse,
+  restrictive RLS policies deny writes, BEFORE triggers raise on any write
+  (covering security-definer RPCs), storage writes are denied, and
+  `enqueue_meeting_job` refuses demo callers (migration 0013). Service-role
+  paths (worker, seeding) are unaffected.
+- **Recall caps.** `/api/recall` claims against per-user and global daily
+  counters (`claim_recall_usage`, migration 0013) before any OpenAI call.
+  Pre-migration, demo recall fails closed and owner recall fails open.
+- **Safe search excerpts.** `ts_headline` does not escape HTML in source
+  text, so `search_meetings` delimits matches with control characters
+  (U+0001/U+0002) and the web app renders excerpts as text nodes with
+  `<mark>` highlights only — never `dangerouslySetInnerHTML`.
 
 ## Deferred / extension points
 
 - pgvector semantic search (FTS remains the baseline; add an `embeddings`
   table + RPC and blend candidates in `gatherEvidence`)
-- Live capture / platform bots (Zoom/Meet/Teams) — the queue and pipeline are
-  source-agnostic; add a `source_type` and an ingestion producer
+- Platform bots (Zoom/Meet/Teams) — the queue and pipeline are
+  source-agnostic; add a `source_type` and an ingestion producer. Browser
+  capture with near-live transcription is implemented; see
+  [capture.md](capture.md) and [realtime.md](realtime.md)
 - Realtime status push (the report polls with `router.refresh()` today; a
   Supabase Realtime channel can replace the poller without schema changes)

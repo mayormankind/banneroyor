@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { StatusBadge } from "@/components/status-badge";
 import { formatDate, formatDurationSeconds } from "@/lib/format";
+import { isDemoUser } from "@/lib/demo";
 import type { Meeting, Participant } from "@/lib/types";
 
 const PAGE_SIZE = 15;
@@ -22,6 +23,10 @@ export default async function MeetingsPage({
   const page = Math.max(1, Number(params.page) || 1);
 
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  const isDemo = isDemoUser(user);
 
   let query = supabase
     .from("meetings")
@@ -72,12 +77,14 @@ export default async function MeetingsPage({
     <div>
       <div className="mb-6 flex items-center justify-between">
         <h1 className="text-xl font-semibold tracking-tight">Meetings</h1>
-        <Link
-          href="/meetings/new"
-          className="rounded-md bg-accent px-3 py-2 text-sm font-medium text-white hover:bg-accent-strong"
-        >
-          New meeting
-        </Link>
+        {!isDemo && (
+          <Link
+            href="/meetings/new"
+            className="rounded-md bg-accent px-3 py-2 text-sm font-medium text-white hover:bg-accent-strong"
+          >
+            New meeting
+          </Link>
+        )}
       </div>
 
       <form
@@ -141,14 +148,18 @@ export default async function MeetingsPage({
           <p className="mx-auto mt-1 max-w-md text-sm text-muted">
             {q || status || participant
               ? "No meetings match these filters."
-              : "Upload a meeting recording to get a searchable transcript, summary, decisions, and action items."}
+              : isDemo
+                ? "No sample meetings are available in the demo yet."
+                : "Upload a meeting recording to get a searchable transcript, summary, decisions, and action items."}
           </p>
-          <Link
-            href="/meetings/new"
-            className="mt-4 inline-block rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-strong"
-          >
-            Create your first meeting
-          </Link>
+          {!isDemo && (
+            <Link
+              href="/meetings/new"
+              className="mt-4 inline-block rounded-md bg-accent px-4 py-2 text-sm font-medium text-white hover:bg-accent-strong"
+            >
+              Create your first meeting
+            </Link>
+          )}
         </div>
       ) : (
         <div className="overflow-hidden rounded-lg border border-border bg-surface">

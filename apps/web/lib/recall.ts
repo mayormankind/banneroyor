@@ -3,6 +3,7 @@ import { z } from "zod";
 import { zodTextFormat } from "openai/helpers/zod";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { getServerEnv } from "@/lib/env";
+import { stripExcerptMarkers } from "@/lib/search-excerpt";
 import type { RecallAnswer, RecallCitation, SearchResult } from "@/lib/types";
 
 const MAX_EVIDENCE_ITEMS = 40;
@@ -55,7 +56,7 @@ async function gatherEvidence(
   return results.slice(0, MAX_EVIDENCE_ITEMS).flatMap((r) => {
     const meeting = meetingById.get(r.meeting_id);
     if (!meeting) return [];
-    const text = r.excerpt.replace(/<[^>]+>/g, "").slice(0, MAX_EVIDENCE_CHARS);
+    const text = stripExcerptMarkers(r.excerpt).slice(0, MAX_EVIDENCE_CHARS);
     return [
       {
         evidence_id: r.result_id,

@@ -10,6 +10,7 @@ import {
   setSpeakerReferenceClip,
 } from "@/app/(app)/speakers/actions";
 import type { SpeakerProfile } from "@/lib/types";
+import { useReadOnly } from "@/components/read-only";
 
 const MAX_CLIP_BYTES = 25 * 1024 * 1024;
 
@@ -21,6 +22,7 @@ export function SpeakerProfilesPanel({
   ownerId: string;
 }) {
   const router = useRouter();
+  const readOnly = useReadOnly();
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -58,6 +60,7 @@ export function SpeakerProfilesPanel({
 
   return (
     <div className="grid gap-6">
+      {!readOnly && (
       <form
         className="flex items-end gap-2"
         onSubmit={(e) => {
@@ -87,6 +90,7 @@ export function SpeakerProfilesPanel({
           Add speaker
         </button>
       </form>
+      )}
 
       {error && (
         <p role="alert" className="text-sm text-danger">
@@ -96,9 +100,9 @@ export function SpeakerProfilesPanel({
 
       {profiles.length === 0 ? (
         <p className="rounded-lg border border-dashed border-border bg-surface p-6 text-sm text-muted">
-          No known speakers yet. Add the people you meet with regularly and
-          upload a short reference clip of their voice — the transcriber will
-          use it to identify them automatically in future meetings.
+          {readOnly
+            ? "No known speakers in the demo yet."
+            : "No known speakers yet. Add the people you meet with regularly and upload a short reference clip of their voice — the transcriber will use it to identify them automatically in future meetings."}
         </p>
       ) : (
         <ul className="grid gap-3">
@@ -137,6 +141,8 @@ export function SpeakerProfilesPanel({
                   });
                 }}
               />
+              {!readOnly && (
+              <>
               <button
                 onClick={() => fileRefs.current[p.id]?.click()}
                 disabled={pending}
@@ -166,6 +172,8 @@ export function SpeakerProfilesPanel({
               >
                 Remove
               </button>
+              </>
+              )}
             </li>
           ))}
         </ul>
