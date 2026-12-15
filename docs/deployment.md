@@ -94,10 +94,13 @@ continuously running worker or a public upload pipeline to abuse.
    `DEMO_USER_EMAIL` / `DEMO_USER_PASSWORD` on Vercel (server-only). The
    landing page then shows a one-click "View live demo" button; the
    password is never published or sent to the browser.
-4. Seed 2–3 sample meetings owned by the demo user and process them through
-   the real pipeline once (worker run locally or temporarily on Render,
-   then stopped). Sample content should be synthetic and labelled as sample
-   data; transcripts and reports are genuine pipeline output.
+4. Seed the sample meetings with `apps/worker/scripts/seed_demo.py`
+   (`--dry-run` first). It creates/refreshes the demo user, uploads
+   synthetic sample audio you provide in `scripts/demo-audio/`, and enqueues
+   real processing; run a worker once (locally or temporarily on Render,
+   then stop it) so transcripts and reports are genuine pipeline output.
+   The script is idempotent and `--reset` re-seeds from scratch. It reads
+   secrets from the local environment only and must be run by hand.
 5. Use a dedicated OpenAI key for the demo deployment with a hard monthly
    budget cap as the final backstop. Recall stays live within the daily
    caps; uploads, recording, edits, and deletes are refused for demo in
