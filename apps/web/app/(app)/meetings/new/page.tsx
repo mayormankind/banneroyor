@@ -15,7 +15,7 @@ export default async function NewMeetingPage() {
   if (isDemoUser(user)) {
     return (
       <div className="mx-auto max-w-2xl">
-        <h1 className="mb-6 text-xl font-semibold tracking-tight">
+        <h1 className="mb-6 font-display text-2xl font-semibold tracking-tight">
           New meeting
         </h1>
         <div className="rounded-lg border border-border bg-surface p-6 text-sm">
@@ -33,7 +33,7 @@ export default async function NewMeetingPage() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="mb-6 text-xl font-semibold tracking-tight">New meeting</h1>
+      <h1 className="mb-6 font-display text-2xl font-semibold tracking-tight">New meeting</h1>
       <NewMeetingForm maxUploadBytes={getMaxUploadBytes()} />
     </div>
   );

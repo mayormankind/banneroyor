@@ -18,7 +18,7 @@ export default async function SpeakersPage() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-xl font-semibold tracking-tight">Known speakers</h1>
+        <h1 className="font-display text-2xl font-semibold tracking-tight">Known speakers</h1>
         <p className="mt-1 text-sm text-muted">
           Enroll the people you meet with regularly. When a voice reference is
           on file, the transcriber labels their speech with their name

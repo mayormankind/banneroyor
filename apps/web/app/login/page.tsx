@@ -4,7 +4,8 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { PRODUCT_NAME, PRODUCT_TAGLINE } from "@/lib/constants";
+import { PRODUCT_TAGLINE } from "@/lib/constants";
+import { BrandLockup } from "@/components/brand";
 
 /** Only allow same-site relative redirect targets. */
 function safeNext(raw: string | null): string {
@@ -45,13 +46,15 @@ function LoginForm() {
   return (
     <div className="w-full max-w-sm">
       <div className="mb-8 text-center">
-        <h1 className="text-2xl font-semibold tracking-tight">{PRODUCT_NAME}</h1>
-        <p className="mt-1 text-sm text-muted">{PRODUCT_TAGLINE}</p>
+        <h1 className="flex justify-center">
+          <BrandLockup markClassName="h-11 w-11" textClassName="text-3xl" />
+        </h1>
+        <p className="mt-2 text-sm text-muted">{PRODUCT_TAGLINE}</p>
       </div>
 
       <form
         onSubmit={onSubmit}
-        className="rounded-lg border border-border bg-surface p-6 shadow-sm"
+        className="rounded-2xl border border-border bg-surface p-6 shadow-[0_24px_60px_-36px_rgba(33,29,51,0.5)]"
       >
         <h2 className="mb-4 text-base font-medium">Sign in</h2>
 

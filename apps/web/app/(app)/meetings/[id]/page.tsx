@@ -157,7 +157,7 @@ export default async function MeetingReportPage({
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-xl font-semibold tracking-tight">{m.title}</h1>
+            <h1 className="font-display text-2xl font-semibold tracking-tight">{m.title}</h1>
             <StatusBadge status={m.status} />
           </div>
           <p className="mt-1 text-sm text-muted">
@@ -228,7 +228,7 @@ export default async function MeetingReportPage({
       <section aria-labelledby="transcript-heading">
         <h2
           id="transcript-heading"
-          className="mb-3 text-base font-semibold tracking-tight"
+          className="mb-3 font-display text-lg font-semibold tracking-tight"
         >
           Transcript
         </h2>

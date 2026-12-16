@@ -282,7 +282,7 @@ export function CaptureRecorder({
                 type="checkbox"
                 checked
                 disabled
-                className="accent-teal-700"
+                className="accent-[#9a3412]"
               />
               <span>
                 Microphone <span className="text-muted">(required)</span>
@@ -294,7 +294,7 @@ export function CaptureRecorder({
                   type="checkbox"
                   checked={systemAudio}
                   onChange={(e) => setSystemAudio(e.target.checked)}
-                  className="accent-teal-700"
+                  className="accent-[#9a3412]"
                 />
                 <span>
                   System or meeting audio{" "}
@@ -359,7 +359,7 @@ export function CaptureRecorder({
               <button
                 type="button"
                 onClick={pause}
-                className="rounded-md border border-border px-4 py-2 text-sm hover:bg-stone-50"
+                className="rounded-md border border-border px-4 py-2 text-sm hover:bg-accent-soft/50"
               >
                 Pause
               </button>
@@ -367,7 +367,7 @@ export function CaptureRecorder({
               <button
                 type="button"
                 onClick={resume}
-                className="rounded-md border border-border px-4 py-2 text-sm hover:bg-stone-50"
+                className="rounded-md border border-border px-4 py-2 text-sm hover:bg-accent-soft/50"
               >
                 Resume
               </button>
@@ -382,7 +382,7 @@ export function CaptureRecorder({
             <button
               type="button"
               onClick={cancel}
-              className="rounded-md border border-border px-4 py-2 text-sm text-danger hover:bg-stone-50"
+              className="rounded-md border border-border px-4 py-2 text-sm text-danger hover:bg-accent-soft/50"
             >
               Discard
             </button>
@@ -399,7 +399,7 @@ export function CaptureRecorder({
           </p>
           {phase === "uploading" && (
             <div
-              className="h-2 w-full overflow-hidden rounded-full bg-stone-200"
+              className="h-2 w-full overflow-hidden rounded-full bg-border"
               role="progressbar"
               aria-valuenow={Math.round(progress * 100)}
               aria-valuemin={0}

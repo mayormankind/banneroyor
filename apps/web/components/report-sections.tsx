@@ -161,7 +161,7 @@ export function ReportSections({
   return (
     <div className="grid gap-6">
       <section aria-labelledby="summary-heading">
-        <h2 id="summary-heading" className="mb-2 text-base font-semibold">
+        <h2 id="summary-heading" className="mb-2 font-display text-lg font-semibold">
           Summary
         </h2>
         <div className="rounded-lg border border-border bg-surface p-4 text-sm leading-relaxed">
@@ -175,7 +175,7 @@ export function ReportSections({
 
       {keyPoints.length > 0 && (
         <section aria-labelledby="kp-heading">
-          <h2 id="kp-heading" className="mb-2 text-base font-semibold">
+          <h2 id="kp-heading" className="mb-2 font-display text-lg font-semibold">
             Key points
           </h2>
           <ul className="space-y-1.5 rounded-lg border border-border bg-surface p-4 text-sm">
@@ -201,7 +201,7 @@ export function ReportSections({
 
       {decisions.length > 0 && (
         <section aria-labelledby="decisions-heading">
-          <h2 id="decisions-heading" className="mb-2 text-base font-semibold">
+          <h2 id="decisions-heading" className="mb-2 font-display text-lg font-semibold">
             Decisions
           </h2>
           <ul className="space-y-1.5 rounded-lg border border-border bg-surface p-4 text-sm">
@@ -231,7 +231,7 @@ export function ReportSections({
       )}
 
       <section aria-labelledby="actions-heading">
-        <h2 id="actions-heading" className="mb-2 text-base font-semibold">
+        <h2 id="actions-heading" className="mb-2 font-display text-lg font-semibold">
           Action items
         </h2>
         {actionItems.length === 0 ? (
@@ -255,7 +255,7 @@ export function ReportSections({
 
       {questions.length > 0 && (
         <section aria-labelledby="questions-heading">
-          <h2 id="questions-heading" className="mb-2 text-base font-semibold">
+          <h2 id="questions-heading" className="mb-2 font-display text-lg font-semibold">
             Open questions
           </h2>
           <ul className="space-y-1.5 rounded-lg border border-border bg-surface p-4 text-sm">
@@ -271,7 +271,7 @@ export function ReportSections({
                   aria-label={`Mark "${q.question}" as ${
                     q.resolved ? "unresolved" : "resolved"
                   }`}
-                  className="mr-2 mt-0.5 shrink-0 self-start accent-teal-700"
+                  className="mr-2 mt-0.5 shrink-0 self-start accent-[#9a3412]"
                 />
                 <span
                   className={`flex-1 ${q.resolved ? "text-muted line-through" : ""}`}
