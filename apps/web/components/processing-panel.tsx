@@ -3,7 +3,7 @@ import type { ProcessingJob, ProcessingJobEvent } from "@/lib/types";
 
 const EVENT_STYLE: Record<string, string> = {
   started: "text-muted",
-  completed: "text-teal-700",
+  completed: "text-accent",
   failed: "text-red-700",
   retrying: "text-amber-700",
   skipped: "text-muted",

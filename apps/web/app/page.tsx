@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { signInAsDemo } from "@/app/actions";
-import { PRODUCT_NAME, PRODUCT_TAGLINE } from "@/lib/constants";
+import { PRODUCT_TAGLINE } from "@/lib/constants";
 import { getDemoLoginEnv } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
+import { BrandLockup, BrandMark } from "@/components/brand";
 
 export const metadata = {
   title: "Banner Recall — private meeting memory",
@@ -81,9 +82,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
     <div className="flex min-h-screen flex-col">
       <header className="border-b border-border bg-surface">
         <div className="mx-auto flex h-14 w-full max-w-6xl items-center justify-between px-4">
-          <span className="text-base font-semibold tracking-tight">
-            {PRODUCT_NAME}
-          </span>
+<BrandLockup />
           <nav aria-label="Main" className="flex items-center gap-2">
             <a
               href={GITHUB_URL}
@@ -93,7 +92,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             </a>
             <Link
               href="/login"
-              className="rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-stone-50"
+              className="rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-accent-soft/50"
             >
               Sign in
             </Link>
@@ -102,20 +101,22 @@ export default async function Home({ searchParams }: PageProps<"/">) {
       </header>
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4">
-        <section className="mx-auto max-w-3xl py-16 text-center sm:py-24">
-          <p className="text-sm font-medium uppercase tracking-wide text-accent">
+        <section className="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1.05fr_0.95fr]">
+          <div>
+          <p className="flex items-center gap-2 text-sm font-medium uppercase tracking-[0.18em] text-accent">
+            <span aria-hidden className="inline-block h-px w-8 bg-accent" />
             Private meeting memory
           </p>
-          <h1 className="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
+          <h1 className="mt-4 font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
             {PRODUCT_TAGLINE}
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
             Banner Recall turns a meeting recording into a speaker-labelled
             transcript and a report you can trust, then makes every decision
             and action item searchable and recallable later, with citations.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             {demoConfigured ? (
               <form action={signInAsDemo}>
                 <button
@@ -136,7 +137,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             )}
             <a
               href={GITHUB_URL}
-              className="rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-medium hover:bg-stone-50"
+              className="rounded-md border border-border bg-surface px-5 py-2.5 text-sm font-medium hover:bg-accent-soft/50"
             >
               Read the code
             </a>
@@ -151,12 +152,63 @@ export default async function Home({ searchParams }: PageProps<"/">) {
               The demo could not be opened just now. Please try again later.
             </p>
           )}
+          </div>
+
+          <figure
+            aria-label="Sample recall answer from the demo meetings"
+            className="relative rounded-2xl border border-border bg-surface p-5 shadow-[0_24px_60px_-32px_rgba(33,29,51,0.45)] sm:p-6"
+          >
+            <div
+              aria-hidden
+              className="absolute -top-3 left-6 rounded-full bg-ink px-3 py-1 text-xs font-medium text-[#fff7ed]"
+            >
+              From the sample demo
+            </div>
+            <div className="flex items-start justify-between gap-3 pt-1">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted">
+                  Recall
+                </p>
+                <p className="mt-1 font-display text-lg font-semibold leading-snug">
+                  What did we decide about pagination?
+                </p>
+              </div>
+              <BrandMark className="h-9 w-9 shrink-0" />
+            </div>
+            <p className="mt-4 text-sm leading-relaxed">
+              The team chose{" "}
+              <mark>cursor pagination</mark> for the API. Ben owns the launch
+              checklist by Friday, and rate limits stayed an open question.
+            </p>
+            <figcaption className="mt-5 space-y-2 border-t border-border pt-4 text-xs">
+              <p className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-accent-soft px-2 py-0.5 font-medium text-accent-strong">
+                  Decision · cited
+                </span>
+                <span className="text-muted">
+                  [Sample] Product planning: pagination and launch
+                </span>
+              </p>
+              <p className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-accent-soft px-2 py-0.5 font-medium text-accent-strong">
+                  Action item · cited
+                </span>
+                <span className="text-muted">
+                  Ben — launch checklist, due Friday
+                </span>
+              </p>
+              <p className="pt-1 text-muted">
+                Every answer points back to the transcript moment it came
+                from. Open the demo and ask it yourself.
+              </p>
+            </figcaption>
+          </figure>
         </section>
 
         <section aria-labelledby="how-heading" className="pb-16">
           <h2
             id="how-heading"
-            className="mb-6 text-xl font-semibold tracking-tight"
+            className="mb-6 font-display text-2xl font-semibold tracking-tight"
           >
             How it works
           </h2>
@@ -164,7 +216,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
             {STEPS.map((step, i) => (
               <li
                 key={step.title}
-                className="rounded-lg border border-border bg-surface p-5"
+                className="rounded-xl border border-border border-t-4 border-t-accent-soft bg-surface p-5"
               >
                 <p className="font-mono text-xs text-accent">
                   {String(i + 1).padStart(2, "0")}
@@ -181,7 +233,7 @@ export default async function Home({ searchParams }: PageProps<"/">) {
         <section aria-labelledby="engineering-heading" className="pb-20">
           <h2
             id="engineering-heading"
-            className="mb-6 text-xl font-semibold tracking-tight"
+            className="mb-6 font-display text-2xl font-semibold tracking-tight"
           >
             Built like a system, not a demo script
           </h2>
@@ -210,8 +262,18 @@ export default async function Home({ searchParams }: PageProps<"/">) {
 
       <footer className="border-t border-border bg-surface">
         <div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-sm text-muted">
-          <span>
-            {PRODUCT_NAME} — {PRODUCT_TAGLINE}
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <BrandLockup markClassName="h-6 w-6" textClassName="text-sm" />
+            <span aria-hidden>·</span>
+            <span>
+              Built by{" "}
+              <a
+                href="https://mayowamakinde.dev"
+                className="font-medium text-accent hover:underline"
+              >
+                Mayowa Makinde
+              </a>
+            </span>
           </span>
           <a href={GITHUB_URL} className="text-accent hover:underline">
             github.com/mayormankind/banneroyor

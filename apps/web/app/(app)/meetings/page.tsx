@@ -76,7 +76,7 @@ export default async function MeetingsPage({
   return (
     <div>
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-xl font-semibold tracking-tight">Meetings</h1>
+        <h1 className="font-display text-2xl font-semibold tracking-tight">Meetings</h1>
         {!isDemo && (
           <Link
             href="/meetings/new"
@@ -89,7 +89,7 @@ export default async function MeetingsPage({
 
       <form
         method="get"
-        className="mb-4 flex flex-wrap items-end gap-3 rounded-lg border border-border bg-surface p-3"
+        className="mb-4 grid gap-3 rounded-xl border border-border bg-surface p-4 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-end"
       >
         <label className="text-sm">
           <span className="mb-1 block text-xs text-muted">Search</span>
@@ -98,7 +98,7 @@ export default async function MeetingsPage({
             name="q"
             defaultValue={q}
             placeholder="Title or description"
-            className="rounded-md border border-border bg-background px-3 py-1.5 text-sm outline-none focus:border-accent"
+            className="w-full rounded-md border border-border bg-background px-3 py-1.5 text-sm outline-none focus:border-accent lg:w-auto"
           />
         </label>
         <label className="text-sm">
@@ -106,7 +106,7 @@ export default async function MeetingsPage({
           <select
             name="status"
             defaultValue={status}
-            className="rounded-md border border-border bg-background px-3 py-1.5 text-sm outline-none focus:border-accent"
+            className="w-full rounded-md border border-border bg-background px-3 py-1.5 text-sm outline-none focus:border-accent lg:w-auto"
           >
             <option value="">All</option>
             <option value="draft">Draft</option>
@@ -122,13 +122,13 @@ export default async function MeetingsPage({
             type="text"
             name="participant"
             defaultValue={participant}
-            className="rounded-md border border-border bg-background px-3 py-1.5 text-sm outline-none focus:border-accent"
+            className="w-full rounded-md border border-border bg-background px-3 py-1.5 text-sm outline-none focus:border-accent lg:w-auto"
           />
         </label>
         <input type="hidden" name="page" value="1" />
         <button
           type="submit"
-          className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-stone-50"
+          className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-accent-soft/50"
         >
           Filter
         </button>
@@ -183,7 +183,7 @@ export default async function MeetingsPage({
               {meetings.map((m) => (
                 <tr
                   key={m.id}
-                  className="border-b border-border last:border-0 hover:bg-stone-50"
+                  className="border-b border-border last:border-0 hover:bg-accent-soft/50"
                 >
                   <td className="px-4 py-2.5">
                     <Link
@@ -225,7 +225,7 @@ export default async function MeetingsPage({
             {page > 1 && (
               <Link
                 href={filterHref({ page: String(page - 1) })}
-                className="rounded-md border border-border px-3 py-1.5 hover:bg-stone-50"
+                className="rounded-md border border-border px-3 py-1.5 hover:bg-accent-soft/50"
               >
                 Previous
               </Link>
@@ -233,7 +233,7 @@ export default async function MeetingsPage({
             {page < totalPages && (
               <Link
                 href={filterHref({ page: String(page + 1) })}
-                className="rounded-md border border-border px-3 py-1.5 hover:bg-stone-50"
+                className="rounded-md border border-border px-3 py-1.5 hover:bg-accent-soft/50"
               >
                 Next
               </Link>

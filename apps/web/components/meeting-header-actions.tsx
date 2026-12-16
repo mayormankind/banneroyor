@@ -112,7 +112,7 @@ export function MeetingHeaderActions({
       <div className="flex gap-2">
         <button
           onClick={() => setEditing(true)}
-          className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-stone-50"
+          className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-accent-soft/50"
         >
           Edit
         </button>
@@ -125,7 +125,7 @@ export function MeetingHeaderActions({
               })
             }
             disabled={pending}
-            className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-stone-50 disabled:opacity-60"
+            className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-accent-soft/50 disabled:opacity-60"
           >
             Retry processing
           </button>

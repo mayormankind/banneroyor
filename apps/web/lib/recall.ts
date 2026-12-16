@@ -20,13 +20,19 @@ interface EvidenceItem {
   text: string;
 }
 
-const answerSchema = z.object({
+/**
+ * Structured-output schema for the recall model. Every field must be
+ * supported by the OpenAI API: `.optional()` without `.nullable()` throws
+ * in zodTextFormat before any request is sent (this broke production
+ * recall), so keep fields required or nullable. Covered by a regression
+ * test that constructs the format.
+ */
+export const recallAnswerSchema = z.object({
   sufficient_evidence: z.boolean(),
   answer: z.string(),
   citations: z.array(
     z.object({
       evidence_id: z.string(),
-      note: z.string().optional(),
     }),
   ),
 });
@@ -138,7 +144,7 @@ export async function answerQuestion(
       "Cite the evidence_id of every excerpt your answer relies on. " +
       "Do not invent meetings, dates, speakers, decisions, or facts.",
     input: `Question: ${question}\n\nEvidence:\n${evidenceBlock}`,
-    text: { format: zodTextFormat(answerSchema, "recall_answer") },
+    text: { format: zodTextFormat(recallAnswerSchema, "recall_answer") },
   });
 
   const parsed = response.output_parsed;

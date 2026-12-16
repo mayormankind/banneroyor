@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { toCitations } from "./recall";
+import { zodTextFormat } from "openai/helpers/zod";
+import { recallAnswerSchema, toCitations } from "./recall";
 
 const evidence = [
   {
@@ -23,6 +24,17 @@ const evidence = [
     text: "Deploy on Fridays.",
   },
 ];
+
+describe("recallAnswerSchema", () => {
+  it("builds an OpenAI structured-output format without throwing", () => {
+    // Regression: an .optional() citation field made zodTextFormat throw
+    // before any API request, so production recall always failed.
+    const format = zodTextFormat(recallAnswerSchema, "recall_answer");
+    expect(format.type).toBe("json_schema");
+    expect(format.name).toBe("recall_answer");
+    expect(format.schema).toBeTruthy();
+  });
+});
 
 describe("toCitations", () => {
   it("maps valid evidence ids to citations", () => {

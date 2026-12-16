@@ -1,13 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafaf9;
-  --foreground: #1c1917;
-  --muted: #78716c;
-  --border: #e7e5e4;
-  --surface: #ffffff;
-  --accent: #0f766e;
-  --accent-strong: #115e59;
+  /* Warm paper + deep ink + burnt-amber signature. Accent #9a3412 on
+     white and white on accent both pass WCAG AA for normal text. */
+  --background: #fbf7ef;
+  --foreground: #211d33;
+  --muted: #655d4f;
+  --border: #e7dbc9;
+  --surface: #fffdf8;
+  --accent: #9a3412;
+  --accent-strong: #7c2d12;
+  --accent-soft: #fbe9d9;
+  --ink: #211d33;
   --danger: #b91c1c;
 }
 
@@ -19,8 +23,11 @@
   --color-surface: var(--surface);
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-ink: var(--ink);
   --color-danger: var(--danger);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -29,8 +36,12 @@ body {
   color: var(--foreground);
 }
 
+::selection {
+  background: var(--accent-soft);
+}
+
 mark {
-  background: #fde68a;
+  background: #fcd9a8;
   color: inherit;
   border-radius: 2px;
   padding: 0 1px;

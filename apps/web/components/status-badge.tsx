@@ -1,14 +1,14 @@
 import { MEETING_STATUS_LABEL } from "@/lib/constants";
 
 const STYLE: Record<string, string> = {
-  draft: "bg-stone-100 text-stone-600",
+  draft: "bg-accent-soft/70 text-muted",
   uploading: "bg-sky-100 text-sky-800",
   uploaded: "bg-sky-100 text-sky-800",
   queued: "bg-amber-100 text-amber-800",
   processing: "bg-amber-100 text-amber-800",
-  completed: "bg-teal-100 text-teal-800",
+  completed: "bg-accent-soft text-accent-strong",
   failed: "bg-red-100 text-red-800",
-  deleting: "bg-stone-100 text-stone-600",
+  deleting: "bg-accent-soft/70 text-muted",
 };
 
 export function StatusBadge({ status }: { status: string }) {

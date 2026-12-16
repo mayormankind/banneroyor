@@ -41,6 +41,15 @@ export async function POST(request: Request) {
     return NextResponse.json(answer);
   } catch (e) {
     const message = e instanceof Error ? e.message : "";
+    // Server-side diagnostics only: error name/message with anything that
+    // looks like a credential scrubbed. Never log the question or keys.
+    const scrubbed = message
+      .replace(/sk-[A-Za-z0-9_-]+/g, "[redacted]")
+      .replace(/Bearer\s+\S+/gi, "Bearer [redacted]")
+      .slice(0, 300);
+    console.error(
+      `recall failed: ${e instanceof Error ? e.name : "UnknownError"}: ${scrubbed}`,
+    );
     if (message.includes("OPENAI_API_KEY")) {
       return NextResponse.json(
         { error: "Recall is not configured on this deployment." },

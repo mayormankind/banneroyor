@@ -119,7 +119,7 @@ export function TranscriptViewer({
         </select>
         <button
           onClick={copyAll}
-          className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-stone-50"
+          className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-accent-soft/50"
         >
           {copied ? "Copied" : "Copy transcript"}
         </button>
@@ -161,7 +161,7 @@ export function TranscriptViewer({
                             setAssigningLabel(label);
                             setAssignName(mapped?.display_name ?? "");
                           }}
-                          className="rounded px-1.5 py-0.5 text-xs text-muted hover:bg-stone-100 hover:text-foreground"
+                          className="rounded px-1.5 py-0.5 text-xs text-muted hover:bg-accent-soft/70 hover:text-foreground"
                           title="Rename this speaker"
                         >
                           Assign
@@ -173,7 +173,7 @@ export function TranscriptViewer({
                           setEditingId(s.id);
                           setEditText(s.user_text ?? s.text);
                         }}
-                        className="rounded px-1.5 py-0.5 text-xs text-muted hover:bg-stone-100 hover:text-foreground"
+                        className="rounded px-1.5 py-0.5 text-xs text-muted hover:bg-accent-soft/70 hover:text-foreground"
                       >
                         Edit
                       </button>
@@ -245,7 +245,7 @@ export function TranscriptViewer({
 
                   {assigningLabel === label && label && (
                     <form
-                      className="ml-14 mt-2 flex flex-wrap items-center gap-2 rounded-md bg-stone-50 p-2"
+                      className="ml-14 mt-2 flex flex-wrap items-center gap-2 rounded-md bg-accent-soft/40 p-2"
                       onSubmit={(e) => {
                         e.preventDefault();
                         run(async () => {

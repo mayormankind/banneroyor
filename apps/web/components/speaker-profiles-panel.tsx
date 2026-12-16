@@ -146,7 +146,7 @@ export function SpeakerProfilesPanel({
               <button
                 onClick={() => fileRefs.current[p.id]?.click()}
                 disabled={pending}
-                className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-stone-50 disabled:opacity-60"
+                className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-accent-soft/50 disabled:opacity-60"
               >
                 {busyId === p.id
                   ? "Uploading…"

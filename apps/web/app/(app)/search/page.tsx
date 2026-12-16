@@ -72,7 +72,7 @@ export default async function SearchPage({
   return (
     <div className="grid gap-8">
       <section aria-labelledby="recall-heading">
-        <h1 id="recall-heading" className="mb-1 text-xl font-semibold tracking-tight">
+        <h1 id="recall-heading" className="mb-1 font-display text-2xl font-semibold tracking-tight">
           Search &amp; Recall
         </h1>
         <p className="mb-4 text-sm text-muted">
@@ -83,14 +83,14 @@ export default async function SearchPage({
       </section>
 
       <section aria-labelledby="search-heading">
-        <h2 id="search-heading" className="mb-3 text-base font-semibold">
+        <h2 id="search-heading" className="mb-3 font-display text-lg font-semibold">
           Full-text search
         </h2>
         <form
           method="get"
-          className="mb-4 flex flex-wrap items-end gap-3 rounded-lg border border-border bg-surface p-3"
+          className="mb-4 grid gap-3 rounded-xl border border-border bg-surface p-4 sm:grid-cols-2 lg:grid-cols-[1fr_auto_auto_auto_auto_auto] lg:items-end"
         >
-          <label className="min-w-56 flex-1 text-sm">
+          <label className="text-sm sm:col-span-2 lg:col-span-1">
             <span className="mb-1 block text-xs text-muted">Query</span>
             <input
               type="search"
@@ -106,7 +106,7 @@ export default async function SearchPage({
             <select
               name="type"
               defaultValue={type}
-              className="rounded-md border border-border bg-background px-2 py-1.5 text-sm"
+              className="w-full rounded-md border border-border bg-background px-2 py-1.5 text-sm"
             >
               <option value="">Everything</option>
               {Object.entries(RESULT_TYPE_LABEL).map(([v, l]) => (
@@ -122,7 +122,7 @@ export default async function SearchPage({
               type="date"
               name="from"
               defaultValue={from}
-              className="rounded-md border border-border bg-background px-2 py-1.5 text-sm"
+              className="w-full rounded-md border border-border bg-background px-2 py-1.5 text-sm"
             />
           </label>
           <label className="text-sm">
@@ -131,7 +131,7 @@ export default async function SearchPage({
               type="date"
               name="to"
               defaultValue={to}
-              className="rounded-md border border-border bg-background px-2 py-1.5 text-sm"
+              className="w-full rounded-md border border-border bg-background px-2 py-1.5 text-sm"
             />
           </label>
           <label className="text-sm">
@@ -140,7 +140,7 @@ export default async function SearchPage({
               type="text"
               name="participant"
               defaultValue={participant}
-              className="w-32 rounded-md border border-border bg-background px-2 py-1.5 text-sm"
+              className="w-full rounded-md border border-border bg-background px-2 py-1.5 text-sm lg:w-32"
             />
           </label>
           <input type="hidden" name="page" value="1" />
@@ -168,7 +168,7 @@ export default async function SearchPage({
               {[...grouped.entries()].map(([meetingId, hits]) => (
                 <div
                   key={meetingId}
-                  className="rounded-lg border border-border bg-surface p-4"
+                  className="rounded-xl border border-border bg-surface p-4"
                 >
                   <div className="mb-2 flex items-baseline justify-between">
                     <Link
@@ -184,7 +184,7 @@ export default async function SearchPage({
                   <ul className="space-y-1.5">
                     {hits.map((h) => (
                       <li key={`${h.result_type}-${h.result_id}`} className="text-sm">
-                        <span className="mr-2 rounded bg-stone-100 px-1.5 py-0.5 text-xs text-muted">
+                        <span className="mr-2 rounded bg-accent-soft/70 px-1.5 py-0.5 text-xs text-muted">
                           {RESULT_TYPE_LABEL[h.result_type] ?? h.result_type}
                         </span>
                         {/* Excerpts contain user-controlled text and
@@ -213,7 +213,7 @@ export default async function SearchPage({
           <div className="mt-4">
             <Link
               href={filterHref({ page: String(page + 1) })}
-              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-stone-50"
+              className="rounded-md border border-border px-3 py-1.5 text-sm hover:bg-accent-soft/50"
             >
               Next page
             </Link>

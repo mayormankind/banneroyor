@@ -382,7 +382,7 @@ export function NewMeetingForm({ maxUploadBytes }: { maxUploadBytes: number }) {
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
             disabled={busy}
-            className="mt-0.5 accent-teal-700"
+            className="mt-0.5 accent-[#9a3412]"
           />
           <span>
             I have the right to record and upload this meeting, and I have given
@@ -398,7 +398,7 @@ export function NewMeetingForm({ maxUploadBytes }: { maxUploadBytes: number }) {
         {phase.name === "uploading" && (
           <div>
             <div
-              className="h-2 w-full overflow-hidden rounded-full bg-stone-200"
+              className="h-2 w-full overflow-hidden rounded-full bg-border"
               role="progressbar"
               aria-valuenow={Math.round(phase.progress * 100)}
               aria-valuemin={0}
@@ -441,7 +441,7 @@ export function NewMeetingForm({ maxUploadBytes }: { maxUploadBytes: number }) {
             <button
               type="button"
               onClick={cancelUpload}
-              className="rounded-md border border-border px-4 py-2 text-sm hover:bg-stone-50"
+              className="rounded-md border border-border px-4 py-2 text-sm hover:bg-accent-soft/50"
             >
               Cancel upload
             </button>

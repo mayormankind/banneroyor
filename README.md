@@ -25,10 +25,15 @@ Next.js web app (apps/web)          Python worker (apps/worker)
 - **Data:** Supabase Postgres (RLS everywhere), private Storage bucket, PGMQ
   queue — `supabase/migrations`
 
-The landing page can offer a one-click, read-only demo account with seeded
-sample meetings (search and recall work, uploads and edits do not). See
-"Demo mode" in [docs/deployment.md](docs/deployment.md). There is no public
-live deployment linked from this README yet.
+**Live demo:** [banner-recall.vercel.app](https://banner-recall.vercel.app)
+— one click opens a read-only demo with seeded sample meetings (search and
+recall work, uploads and edits do not). Sample data only; no sign-up needed.
+See "Demo mode" in [docs/deployment.md](docs/deployment.md).
+
+The worker does not run continuously for the demo. Sample meetings were
+processed by running the worker once through the manual GitHub Actions
+workflow (`.github/workflows/demo-seed-worker.yml`), which can be re-run to
+process queued demo jobs without a standing paid worker.
 
 ## Quick start
 
